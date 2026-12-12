@@ -7,10 +7,11 @@ const config: Config = {
   tagline: "日本国内で処理する OpenAI 互換の埋め込み API",
   favicon: "img/favicon.ico",
 
-  // Production URL. Change here (and in static/CNAME) if the hostname changes.
-  url: "https://docs.api.gotoai.com",
-  // "/" assumes a custom domain. Without one, a GitHub project site lives at
-  // https://gotoai.github.io/api/ and needs baseUrl "/api/".
+  // The Pages workflow sets SITE_URL and TARGET_PATH from the repository's Pages
+  // settings: https://gotoai.github.io + /api/ without a custom domain, the
+  // custom domain + / with one. The defaults are for the custom domain; change
+  // them (and static/CNAME) if the hostname changes.
+  url: process.env.SITE_URL || "https://docs.api.gotoai.com",
   baseUrl: process.env.TARGET_PATH || "/",
 
   organizationName: "gotoai",

@@ -1,9 +1,11 @@
 name: Deploy docs to GitHub Pages
 
+# Pushes to main build and deploy the site. Pull requests only build it, so a
+# broken link or MDX error shows up before merging.
 on:
   push:
     branches: [main]
-    paths:
+    paths: &site-paths
       - "docs/**"
       - "src/**"
       - "static/**"
@@ -13,41 +15,59 @@ on:
       - "pnpm-lock.yaml"
       - "pnpm-workspace.yaml"
       - ".github/workflows/pages.yml"
+  pull_request:
+    paths: *site-paths
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
-  cancel-in-progress: false
+  group: pages-${{ github.event_name == 'pull_request' && github.ref || 'deploy' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
+      # Reads the Pages settings: the site is served at /api/ on gotoai.github.io,
+      # or at / once a custom domain is set.
+      - id: pages
+        uses: actions/configure-pages@v6
+      - uses: actions/checkout@v7
         with:
-          version: 11
-      - uses: actions/setup-node@v4
+          # Full history: each page's "last updated" date comes from git.
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 12
+      - uses: actions/setup-node@v7
         with:
           node-version: 26
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
-      - uses: actions/upload-pages-artifact@v3
+        env:
+          SITE_URL: ${{ steps.pages.outputs.origin }}
+          TARGET_PATH: ${{ steps.pages.outputs.base_path }}/
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
         with:
           path: build
 
   deploy:
+    if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

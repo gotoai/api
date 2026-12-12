@@ -121,18 +121,29 @@ Code samples must never contain a real API key; use `gtai_...` or
 ## 6. Deploying
 
 `.github/workflows/pages.yml` builds the site on every push to `main` that
-touches site files, and publishes it to GitHub Pages. One-time setup:
+touches site files, and publishes it to GitHub Pages. A pull request runs the
+same build without publishing, so a broken link fails the check before
+merging. To publish by hand: Actions → "Deploy docs to GitHub Pages" →
+Run workflow (or `gh workflow run pages.yml`).
+
+One-time setup (needs a repository admin):
 
 1. Repository → Settings → Pages → Source: **GitHub Actions**.
-2. Custom domain: the hostname in `static/CNAME`; tick Enforce HTTPS once the
-   certificate is issued.
-3. DNS: a `CNAME` record for that hostname pointing to `gotoai.github.io`.
+2. DNS: a `CNAME` record for the hostname in `static/CNAME`, pointing to
+   `gotoai.github.io`.
+3. Settings → Pages → Custom domain: the same hostname. Tick Enforce HTTPS
+   once the certificate is issued.
 
-Until the custom domain resolves, the site is at
-`https://gotoai.github.io/api/` and needs a build for that path:
+Source must be **GitHub Actions**, not "Deploy from a branch": with a branch as
+the source, GitHub also publishes its own Jekyll build of the repository files on
+every push, and whichever deployment finishes last is what the site shows.
+
+The workflow reads the site's address from the Pages settings and builds for
+it: `https://gotoai.github.io/api/` while no custom domain is set, the custom
+domain at `/` once it is. To preview the `/api/` build locally:
 
 ```bash
-TARGET_PATH=/api/ pnpm build && pnpm serve
+SITE_URL=https://gotoai.github.io TARGET_PATH=/api/ pnpm build && pnpm serve
 ```
 
 Changing the hostname means editing `url` in `docusaurus.config.ts`,
