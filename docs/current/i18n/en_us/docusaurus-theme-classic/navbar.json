@@ -1,0 +1,18 @@
+{
+  "logo.alt": {
+    "message": "GotoAI",
+    "description": "The alt text of navbar logo"
+  },
+  "item.label.GotoAI API": {
+    "message": "GotoAI API",
+    "description": "Navbar item with label GotoAI API"
+  },
+  "item.label.ドキュメント": {
+    "message": "Docs",
+    "description": "Navbar item with label ドキュメント"
+  },
+  "item.label.マイページ": {
+    "message": "My Page",
+    "description": "Navbar item with label マイページ"
+  }
+}

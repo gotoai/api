@@ -1,0 +1,10 @@
+{
+  "label": "ガイド",
+  "position": 3,
+  "link": {
+    "type": "generated-index",
+    "title": "ガイド",
+    "description": "モデルの選び方や文書検索の作り方など、GotoAI API を使いこなすためのガイドです。",
+    "slug": "/guides"
+  }
+}

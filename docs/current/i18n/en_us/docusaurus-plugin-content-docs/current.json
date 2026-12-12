@@ -1,0 +1,42 @@
+{
+  "version.label": {
+    "message": "Next",
+    "description": "The label for version current"
+  },
+  "sidebar.docs.category.ガイド": {
+    "message": "Guides",
+    "description": "The label for category 'ガイド' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.ガイド.link.generated-index.title": {
+    "message": "Guides",
+    "description": "The generated-index page title for category 'ガイド' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.ガイド.link.generated-index.description": {
+    "message": "Guides for getting the most out of the GotoAI API, from choosing a model to building document search.",
+    "description": "The generated-index page description for category 'ガイド' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.API リファレンス": {
+    "message": "API reference",
+    "description": "The label for category 'API リファレンス' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.API リファレンス.link.generated-index.title": {
+    "message": "API reference",
+    "description": "The generated-index page title for category 'API リファレンス' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.API リファレンス.link.generated-index.description": {
+    "message": "The GotoAI API's endpoints, parameters, errors and limits in detail.",
+    "description": "The generated-index page description for category 'API リファレンス' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.アカウントと料金": {
+    "message": "Account and billing",
+    "description": "The label for category 'アカウントと料金' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.アカウントと料金.link.generated-index.title": {
+    "message": "Account and billing",
+    "description": "The generated-index page title for category 'アカウントと料金' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.アカウントと料金.link.generated-index.description": {
+    "message": "Managing your account, API keys and credit on your account page.",
+    "description": "The generated-index page description for category 'アカウントと料金' in sidebar 'docs'"
+  }
+}

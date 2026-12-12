@@ -1,0 +1,10 @@
+{
+  "label": "API リファレンス",
+  "position": 4,
+  "link": {
+    "type": "generated-index",
+    "title": "API リファレンス",
+    "description": "GotoAI API のエンドポイント、パラメーター、エラー、上限の詳細です。",
+    "slug": "/reference"
+  }
+}

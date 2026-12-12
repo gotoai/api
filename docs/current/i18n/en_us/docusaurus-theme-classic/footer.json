@@ -1,0 +1,22 @@
+{
+  "link.title.GotoAI API": {
+    "message": "GotoAI API",
+    "description": "The title of the footer links column with title=GotoAI API in the footer"
+  },
+  "link.item.label.マイページ": {
+    "message": "My Page",
+    "description": "The label of footer link with label=マイページ linking to https://my.gotoai.com/"
+  },
+  "link.item.label.不具合報告・要望": {
+    "message": "Bugs & requests",
+    "description": "The label of footer link with label=不具合報告・要望 linking to https://github.com/gotoai/api/issues"
+  },
+  "link.item.label.GotoAI": {
+    "message": "GotoAI",
+    "description": "The label of footer link with label=GotoAI linking to https://gotoai.com/"
+  },
+  "copyright": {
+    "message": "Copyright © 2026 <a href=\"https://gotoai.com/\">GotoAI Inc.</a>",
+    "description": "The footer copyright"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "label": "アカウントと料金",
+  "position": 5,
+  "link": {
+    "type": "generated-index",
+    "title": "アカウントと料金",
+    "description": "マイページでのアカウント、API キー、クレジットの管理方法です。",
+    "slug": "/account"
+  }
+}
